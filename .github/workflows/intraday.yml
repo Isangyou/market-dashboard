@@ -2,35 +2,43 @@ name: intraday
 
 # 평일 07:45 KST 시작(러너 준비·cron 지연 여유) → 08:00까지 대기 → 3분 간격 fetch.intraday 루프.
 # 08:00 = NXT 프리마켓 시작(현물 투자자 KRX+NXT 통합 집계, 2026-11-09). 15:40 이후는 NXT 애프터마켓(~20:00)용 10분 간격.
-# 잡 6시간 제한 때문에 오전(~12:10)·오후(12:10~15:40)·저녁(15:40~20:05) 세 잡으로 나눔. cron은 UTC (KST-9)
+# 잡 6시간 제한 때문에 오전(~12:10)·오후(12:10~15:40)·저녁(15:40~20:05) 세 잡으로 나눔.
 #
-# GitHub schedule은 부하 시 지연·누락됨(2026-09-28: 08:35 1회짜리 cron이 통째로 누락,
-# update-data 매시 cron도 이틀간 약 48회 중 6회만 실행). 그래서 15분마다 예비 트리거를 둔다.
-# 늦게 시작해도 루프는 그 시각부터 이어서 돌고(오전 잡은 12:10 지나면 바로 끝남),
-# 이미 돌고 있는 루프가 있으면 calendar 잡의 중복 판정으로 새 실행은 바로 끝난다.
+# cron은 UTC (KST = UTC+9). KST 월요일 오전 = UTC 일요일 밤이라 22·23시 줄은 요일이 0-4(일~목).
+#   45 22 * * 0-4              → KST 월~금 07:45 (본 트리거)
+#   0,15,30,45 23 * * 0-4      → KST 월~금 08:00~08:45 (예비)
+#   0,15,30,45 0-5 * * 1-5     → KST 월~금 09:00~14:45 (예비)
+#   0,15,30 6 * * 1-5          → KST 월~금 15:00~15:30 (예비)
+# 위 어느 줄도 KST 03:58에 해당하지 않음(변환 재확인 12-01). 12-01 03:58(UTC 11-30 18:58) 실행은 GitHub schedule이
+# 몇 시간 늦게 띄운 것으로 판단(11-27 13:38·11-28 01:30(토)·11-30 16:59도 cron과 안 맞는 시각).
+# 어느 cron이었는지는 기록이 없어 미확정 → 이제 calendar 잡이 github.event.schedule을 로그에 남김.
+# GitHub schedule은 부하 시 지연·누락됨(09-28: 08:35 cron 통째로 누락) → 15분마다 예비 트리거.
+# 시작 창(07:45~20:00 KST) 밖에 뜬 스케줄 실행은 calendar 잡이 건너뜀 (scripts/intraday_guard.sh).
 on:
   schedule:
-    - cron: "45 22 * * 0-4"          # KST 월~금 07:45
-    - cron: "0,15,30,45 23 * * 0-4"  # KST 월~금 08:00~08:45 (예비)
-    - cron: "5,20,35,50 0-5 * * 1-5" # KST 월~금 09:05~14:50 (예비)
-    - cron: "5,20,35 6 * * 1-5"     # KST 월~금 15:05~15:35 (예비)
+    - cron: "45 22 * * 0-4"
+    - cron: "0,15,30,45 23 * * 0-4"
+    - cron: "0,15,30,45 0-5 * * 1-5"
+    - cron: "0,15,30 6 * * 1-5"
   workflow_dispatch:
     inputs:
       mode:
-        description: "loop=스케줄과 동일 / once=1회(조건 적용) / once-force=1회(조건 무시, 최근 거래일 기록)"
+        description: "loop=기존 실행 전부 취소 후 새 루프 / once=1회(조건 적용) / once-force=1회(조건 무시, 최근 거래일 기록)"
         type: choice
         options: [loop, once, once-force]
         default: loop
 
 permissions:
   contents: write
-  actions: write   # 푸시 후 pages.yml 호출
+  actions: write   # 푸시 후 pages.yml 호출 + 죽은 실행 취소
 
 # workflow concurrency는 쓰지 않음: 쓰면 예비 트리거가 진행 중 루프 뒤에 pending으로 쌓였다가
 # 15:40 이후에 빈 실행이 됨. 대신 calendar 잡이 scripts/intraday_guard.sh로 판정:
-# 먼저 시작된 실행이 살아 있으면 건너뜀, 10분 넘게 장중 커밋이 없으면(09-28 무응답 사례) 취소하고 새로 시작.
-# 시작 트리거: GitHub cron(07:45 + 15분마다 예비). 외부 스케줄러(cron-job.org)는 보류 중
-# 저녁 잡은 10분 간격이라 IDLE_MAX(600초)에 걸릴 수 있으나 예비 cron이 15:35에 끝나 판정 대상이 되지 않음
+#   스케줄: 먼저 시작된 실행이 (a) 시작 20분 안에 첫 커밋 없음 (b) 마지막 커밋 후 10분(15:45 이후 25분) 경과
+#           면 죽은 것 → cancel 후 새 루프. 07:45~08:05 시작 실행만 (a)의 기준이 08:00. 살아 있으면 건너뜀
+#   수동 loop: 판정 없이 기존 실행 전부 취소 후 새 루프. once·once-force는 판정·취소 없이 1회
+# 모든 잡은 ref: main으로 체크아웃하고 루프가 매 회차 origin/main에 맞춤
+# (기본 checkout은 실행을 만든 시점 커밋 → 오후 잡이 몇 시간 전 트리로 시작해 rebase 충돌로 멈췄음: 10-06·12-01)
 
 jobs:
   calendar:
@@ -38,9 +46,11 @@ jobs:
     timeout-minutes: 5
     outputs:
       trading: ${{ steps.day.outputs.trading }}
-      dup: ${{ steps.dup.outputs.dup }}
+      skip: ${{ steps.guard.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -48,23 +58,28 @@ jobs:
       - id: day
         name: 휴장일 판정 (update.yml과 공용)
         run: python -m fetch.market_day --github-output
-      - id: dup
-        name: 중복 실행 판정 (스케줄·loop만. 먼저 시작된 실행이 10분 넘게 활동 없으면 취소하고 새로 시작)
+      - id: guard
+        name: 시작 판정 (스케줄=시작 창·죽은 루프 판정 / 수동 loop=기존 실행 전부 취소)
         if: inputs.mode == '' || inputs.mode == 'loop'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
-        run: scripts/intraday_guard.sh | tail -1 >> "$GITHUB_OUTPUT"
+          EVENT: ${{ github.event_name }}
+        run: |
+          echo "event=${{ github.event_name }} cron='${{ github.event.schedule }}' 시작 $(TZ=Asia/Seoul date '+%m-%d %H:%M:%S') KST"
+          scripts/intraday_guard.sh | tail -1 >> "$GITHUB_OUTPUT"
 
   am:
     needs: calendar
     # 스케줄·loop: 거래일에만 / once·once-force: 달력 무관 1회
-    if: always() && ((needs.calendar.outputs.trading == 'true' && needs.calendar.outputs.dup != 'true' && (inputs.mode == '' || inputs.mode == 'loop')) || inputs.mode == 'once' || inputs.mode == 'once-force')
+    if: always() && ((needs.calendar.outputs.trading == 'true' && needs.calendar.outputs.skip != 'true' && (inputs.mode == '' || inputs.mode == 'loop')) || inputs.mode == 'once' || inputs.mode == 'once-force')
     runs-on: ubuntu-latest
     timeout-minutes: 300   # 07:45 시작 → 12:10 (약 4.5h)
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -84,12 +99,14 @@ jobs:
   pm:
     needs: [calendar, am]
     # 오전 잡이 실패해도 오후는 돈다
-    if: always() && needs.calendar.outputs.trading == 'true' && needs.calendar.outputs.dup != 'true' && (inputs.mode == '' || inputs.mode == 'loop')
+    if: always() && needs.calendar.outputs.trading == 'true' && needs.calendar.outputs.skip != 'true' && (inputs.mode == '' || inputs.mode == 'loop')
     runs-on: ubuntu-latest
     # 보통 12:10 시작 → 3.5h. 오전 잡이 일찍 실패하면 바로 시작해 오전분까지 이어받음 (6h 한도 내)
     timeout-minutes: 355
     steps:
-      - uses: actions/checkout@v4   # 오전 잡이 푸시한 최신 커밋부터
+      - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -103,11 +120,13 @@ jobs:
   ev:
     needs: [calendar, pm]
     # NXT 애프터마켓(15:30~20:00) + KRX 시간외. 오후 잡이 실패해도 돈다
-    if: always() && needs.calendar.outputs.trading == 'true' && needs.calendar.outputs.dup != 'true' && (inputs.mode == '' || inputs.mode == 'loop')
+    if: always() && needs.calendar.outputs.trading == 'true' && needs.calendar.outputs.skip != 'true' && (inputs.mode == '' || inputs.mode == 'loop')
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
