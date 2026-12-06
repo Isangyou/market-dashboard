@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매크로 지표</title>
+<style>
+  :root {
+    color-scheme: light;   /* 매크로 = 뉴트럴 라이트(그레이). 포인트 색 없음 — 검정·회색만 (선 굵기·점선·음영으로 구분) */
+    --bg: #f4f4f2; --panel: #fcfcfb; --line: #e3e2de; --grid: #ecebe7;
+    --text: #0b0b0b; --muted: #52514e; --faint: #8a8984; --hover: #f0efec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  h1 { font-size: 18px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+  a { color: var(--muted); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  nav { display: flex; gap: 14px; font-size: 13px; flex-wrap: wrap; }
+  nav .here { color: var(--text); font-weight: 600; }
+  nav .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
+  .sw-blue { background: #ffffff; border: 1px solid #7b93c4; }
+  .sw-green { background: #f7f5f0; border: 1px solid #5f8f6e; }
+  .sw-gray { background: #fcfcfb; border: 1px solid #52514e; }
+  .meta, .src { color: var(--faint); font-size: 11px; }
+  .src { margin-top: 8px; overflow-wrap: anywhere; }
+  .banner { border: 1px solid var(--text); border-radius: 6px; background: var(--panel); padding: 10px 14px; margin-bottom: 12px; font-size: 12.5px; }
+
+  h2 { font-size: 14px; margin: 26px 0 6px; font-weight: 600; padding-top: 16px; border-top: 1px solid var(--line); }
+  h2.first { border-top: 0; padding-top: 0; margin-top: 14px; }
+  .lede { color: var(--muted); margin: 0 0 10px; font-size: 12.5px; line-height: 1.7; }
+  .lede b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; margin-bottom: 10px; }
+  .panel h3 { margin: 0 0 2px; font-size: 13.5px; font-weight: 600; }
+  .panel .sub { color: var(--faint); font-size: 11px; margin-bottom: 4px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .grid2 .panel { margin-bottom: 0; }
+  .grid2 + .panel, .grid2 + .grid2 { margin-top: 10px; }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { display: inline-block; width: 22px; }
+  .lg-line { border-top: 2px solid var(--text); }
+  .lg-dash { border-top: 2px dashed var(--muted); }
+  .lg-area { height: 10px; background: rgba(11, 11, 11, .14); }
+  .lg-zero { border-top: 1px solid var(--muted); }
+
+  .chart { position: relative; min-height: 240px; margin-top: 8px; }
+  .chart svg { display: block; overflow: visible; }
+  .axis .domain { display: none; }
+  .axis line { stroke: var(--grid); }
+  .axis text { fill: var(--faint); font-size: 11px; font-family: inherit; font-variant-numeric: tabular-nums; }
+  .tip { position: absolute; top: 0; pointer-events: none; background: #fff; border: 1px solid var(--line); border-radius: 6px;
+         box-shadow: 0 2px 8px rgba(0, 0, 0, .08); padding: 4px 8px; font-size: 11.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .tablewrap { overflow-x: auto; margin-top: 8px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--grid); }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  td.top { font-weight: 700; box-shadow: inset 0 0 0 1px var(--text); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>매크로 지표</h1>
+    <nav><a href="index.html"><i class="sw sw-blue"></i>일별 · 라이트(블루)</a><a href="intraday.html"><i class="sw sw-green"></i>장중 · 라이트(그린)</a><a href="weekly.html"><i class="sw sw-blue"></i>주간 포지셔닝 · 라이트(블루)</a><a href="technical.html"><i class="sw sw-blue"></i>기술적 · 라이트(블루)</a><a href="options.html"><i class="sw sw-gray"></i>옵션 · 라이트(그레이)</a><span class="here"><i class="sw sw-gray"></i>매크로 · 라이트(그레이)</span></nav>
+  </header>
+  <div class="meta" id="meta">불러오는 중…</div>
+  <div class="banner" id="err" hidden></div>
+
+  <h2 class="first">1. 금리커브·정책기대</h2>
+  <p class="lede" id="lede1"></p>
+  <div class="panel">
+    <h3>10년물·2년물 금리와 2s10s 스프레드</h3>
+    <div class="sub">주간 평균(금요일 종료) · 마지막 점은 진행 중인 주의 평균</div>
+    <div class="legend"><span><i class="lg-line"></i>10년물 (좌, %)</span><span><i class="lg-dash"></i>2년물 (좌, %)</span><span><i class="lg-area"></i>10Y−2Y 스프레드 (우, %p)</span><span><i class="lg-zero"></i>역전 기준선 (우축 0)</span></div>
+    <div class="chart" id="c-2s10s"></div>
+    <div class="src" id="s-2s10s"></div>
+  </div>
+  <div class="panel">
+    <h3>5년·10년·30년 금리</h3>
+    <div class="sub">constant maturity · % · 월간 평균 · 마지막 점은 진행 중인 달의 평균</div>
+    <div class="chart" id="c-ylds"></div>
+    <div class="src" id="s-ylds"></div>
+  </div>
+  <div class="panel">
+    <h3>FedWatch — 회의별 목표금리 구간 확률</h3>
+    <div class="sub">CME FedWatch 조건부 회의 확률 · 구간 단위 bp · 테두리는 회의별 최빈 구간</div>
+    <div class="tablewrap"><table><thead><tr id="fw-head"></tr></thead><tbody id="fw-body"></tbody></table></div>
+    <div class="src" id="s-fw"></div>
+  </div>
+
+  <h2>2. 고용·인플레·경기</h2>
+  <p class="lede" id="lede2"></p>
+  <div class="grid2">
+    <div class="panel">
+      <h3>PCE·근원 PCE 물가</h3>
+      <div class="sub">전년 동월 대비 · % · 월별</div>
+      <div class="legend"><span><i class="lg-line"></i>근원 PCE</span><span><i class="lg-dash"></i>PCE</span><span><i class="lg-zero"></i>연준 목표 2%</span></div>
+      <div class="chart" id="c-pce"></div>
+      <div class="src" id="s-pce"></div>
+    </div>
+    <div class="panel">
+      <h3>실업률</h3>
+      <div class="sub">U-3 · % · 월별 · 2025년 10월은 FRED 결측</div>
+      <div class="chart" id="c-un"></div>
+      <div class="src" id="s-un"></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>실질 GDP 성장률</h3>
+      <div class="sub">분기별 · % · ±10%를 넘는 막대는 잘라서 수치로 표기</div>
+      <div class="legend"><span><i class="lg-area"></i>전기 대비 연율</span><span><i class="lg-line"></i>전년 동기 대비</span></div>
+      <div class="chart" id="c-gdp"></div>
+      <div class="src" id="s-gdp"></div>
+    </div>
+    <div class="panel">
+      <h3>ISM 제조업 PMI</h3>
+      <div class="sub">월별 · 기준선 50</div>
+      <div class="chart" id="c-pmi"></div>
+      <div class="src" id="s-pmi"></div>
+    </div>
+  </div>
+
+  <h2>3. 유동성</h2>
+  <div class="panel">
+    <h3>M2 유동성</h3>
+    <div class="sub">미국 M2 · 월별 · 글로벌 M2는 아직 미포함</div>
+    <div class="legend"><span><i class="lg-line"></i>미국 M2 (좌, 조 달러)</span><span><i class="lg-area"></i>전년 동월 대비 (우, %)</span><span><i class="lg-zero"></i>기준선 (우축 0)</span></div>
+    <div class="chart" id="c-m2"></div>
+    <div class="src" id="s-m2"></div>
+  </div>
+  <div class="panel">
+    <h3>SOFR·IORB와 SOFR−IORB 스프레드</h3>
+    <div class="sub">주간 평균(금요일 종료) · 2018년 4월(SOFR 산출 시작)부터</div>
+    <div class="legend"><span><i class="lg-line"></i>SOFR (좌, %)</span><span><i class="lg-dash"></i>IORB · 2021년 7월 이전은 IOER (좌, %)</span><span><i class="lg-area"></i>SOFR−IORB (우, bp)</span><span><i class="lg-zero"></i>기준선 (우축 0)</span></div>
+    <div class="chart" id="c-funding"></div>
+    <div class="src" id="s-funding"></div>
+  </div>
+  <div class="panel">
+    <h3>지준잔고와 TGA 잔고</h3>
+    <div class="sub">주간(수요일 기준) · 십억 달러</div>
+    <div class="legend"><span><i class="lg-line"></i>지준잔고 (좌)</span><span><i class="lg-area"></i>TGA 잔고 (우)</span></div>
+    <div class="chart" id="c-fedbal"></div>
+    <div class="src" id="s-fedbal"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>
+// 매크로 지표 화면. data/macro/*.csv만 읽는다(수집·계산 정의는 CLAUDE.md '매크로 지표' 항목).
+const DIR = 'data/macro/';
+const FILES = ['yields', 'weekly', 'monthly', 'fedwatch', 'prices', 'gdp', 'pmi', 'm2', 'fundingw', 'fedbal'];
+const BINS = [['p375_400', '375-400'], ['p400_425', '400-425'], ['p425_450', '425-450'], ['p450_475', '450-475'], ['p475_500', '475-500'], ['p500_525', '500-525'], ['p525_550', '525-550']];
+const P = d => new Date(d + 'T00:00:00Z');
+const num = v => (v === null || v === undefined || v === '') ? null : +v;
+const sg = (n, dp) => (n > 0 ? '+' : '') + n.toFixed(dp);
+const cm = d3.format(',');
+const $ = id => document.getElementById(id);
+const C = { text: 'var(--text)', muted: 'var(--muted)' };
+
+function hover(el, svg, rows, x, W, m, H, text) {
+  const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', '#b9b8b3').style('display', 'none');
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.appendChild(tip);
+  const bis = d3.bisector(r => P(r.date)).center;
+  svg.on('pointermove', ev => {
+    const r = rows[bis(rows, x.invert(d3.pointer(ev)[0]))], cx = x(P(r.date));
+    rule.attr('x1', cx).attr('x2', cx).style('display', null);
+    tip.textContent = text(r); tip.hidden = false;
+    const tw = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(W - tw, cx - tw / 2)) + 'px';
+  }).on('pointerleave', () => { rule.style('display', 'none'); tip.hidden = true; });
+}
+function frame(el, label, m, maxH, ratio) {
+  el.replaceChildren();
+  const W = el.clientWidth || 600, H = Math.round(Math.max(240, Math.min(maxH, W * ratio)));
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', label);
+  return { W, H, iw: W - m.l - m.r, svg };
+}
+function xAxis(svg, x, H, m, iw, fmt) {
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).ticks(d3.utcMonth.every(iw < 520 ? 24 : 12)).tickFormat(d3.utcFormat(iw < 520 ? '%Y' : (fmt || '%Y-%m'))).tickSizeOuter(0));   // 좁은 폭에선 연도만
+}
+// 좌축 선 + 우축 음영. 좌·우 눈금 수를 같게 맞춰 격자를 공유한다.
+function dual(el, rows, cfg) {
+  const m = { t: 10, r: 54, b: 24, l: 44 }, { W, H, iw, svg } = frame(el, cfg.label, m, 400, 0.42);
+  const lt = cfg.lt, rt = cfg.rt, n = lt.length - 1;
+  const x = d3.scaleUtc().domain(d3.extent(rows, r => P(r.date))).range([m.l, W - m.r]);
+  const yl = d3.scaleLinear().domain([lt[0], lt[n]]).range([H - m.b, m.t]);
+  const yr = d3.scaleLinear().domain([rt[0], rt[n]]).range([H - m.b, m.t]);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yl).tickValues(lt).tickFormat(cfg.lf).tickSize(-iw));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${W - m.r},0)`).call(d3.axisRight(yr).tickValues(rt).tickFormat(cfg.rf).tickSize(0).tickPadding(6));
+  xAxis(svg, x, H, m, iw);
+  svg.append('path').style('fill', C.text).attr('fill-opacity', 0.14).attr('d', d3.area().x(r => x(P(r.date))).y0(yr(0)).y1(r => yr(r[cfg.area]))(rows));
+  if (cfg.zero) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yr(0)).attr('y2', yr(0)).style('stroke', C.muted);
+  cfg.lines.forEach(s => svg.append('path').attr('fill', 'none').attr('stroke-width', s.w).attr('stroke-dasharray', s.dash || null).style('stroke', s.color)
+    .attr('d', d3.line().x(r => x(P(r.date))).y(r => yl(r[s.f]))(rows)));
+  hover(el, svg, rows, x, W, m, H, cfg.tip);
+}
+// 단일축 선 차트 (끝 라벨, 결측 허용, 기준선 옵션)
+function line(el, rows, series, o) {
+  const u = o.unit === undefined ? '%' : o.unit, dp = o.dp === undefined ? 1 : o.dp;
+  const m = { t: 12, r: 92, b: 24, l: 40 }, { W, H, iw, svg } = frame(el, o.label, m, 340, 0.5);
+  const vals = rows.flatMap(r => series.map(s => r[s.f])).filter(v => v !== null);
+  if (o.ref !== undefined) vals.push(o.ref);
+  const x = d3.scaleUtc().domain(d3.extent(rows, r => P(r.date))).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain(d3.extent(vals)).nice().range([H - m.b, m.t]);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat(v => v + u).tickSize(-iw));
+  xAxis(svg, x, H, m, iw);
+  if (o.ref !== undefined) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(o.ref)).attr('y2', y(o.ref)).style('stroke', C.muted);
+  series.forEach(s => svg.append('path').attr('fill', 'none').attr('stroke-width', s.w).attr('stroke-dasharray', s.dash || null).style('stroke', s.color)
+    .attr('d', d3.line().defined(r => r[s.f] !== null).x(r => x(P(r.date))).y(r => y(r[s.f]))(rows)));
+  const ends = series.map(s => { const v = rows.filter(r => r[s.f] !== null), l = v[v.length - 1]; return { s, v: l[s.f], yy: y(l[s.f]) }; }).sort((a, b) => a.yy - b.yy);
+  for (let i = 1; i < ends.length; i++) if (ends[i].yy - ends[i - 1].yy < 14) ends[i].yy = ends[i - 1].yy + 14;
+  ends.forEach(e => svg.append('text').attr('x', W - m.r + 6).attr('y', e.yy).attr('dy', '0.32em').style('fill', C.text).style('font-size', '11.5px')
+    .style('font-variant-numeric', 'tabular-nums').text(e.s.n + ' ' + e.v.toFixed(dp) + u));
+  hover(el, svg, rows, x, W, m, H, r => r.date.slice(0, 7) + ' · ' + series.map(s => s.n + ' ' + (r[s.f] === null ? '—' : r[s.f].toFixed(dp) + u)).join(' · '));
+}
+function gdpChart(el, rows) {
+  const CAP = 10, cl = v => Math.max(-CAP, Math.min(CAP, v));
+  const m = { t: 12, r: 16, b: 24, l: 40 }, { W, H, iw, svg } = frame(el, '실질 GDP 전기 대비 연율(막대)과 전년 동기 대비(선) 분기별 추이, %', m, 340, 0.5);
+  const t1 = new Date(P(rows[rows.length - 1].date).getTime() + 92 * 864e5);
+  const x = d3.scaleUtc().domain([P(rows[0].date), t1]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([-CAP, CAP]).range([H - m.b, m.t]);
+  const slot = iw / rows.length, bw = Math.max(2, slot * 0.7);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(v => v + '%').tickSize(-iw));
+  xAxis(svg, x, H, m, iw, '%Y');
+  rows.forEach(r => {
+    const v = cl(r.qoq), bx = x(P(r.date)) + (slot - bw) / 2;
+    svg.append('rect').attr('x', bx).attr('width', bw).attr('y', Math.min(y(0), y(v))).attr('height', Math.abs(y(v) - y(0))).style('fill', C.text).attr('fill-opacity', 0.28);
+    if (Math.abs(r.qoq) > CAP) svg.append('text').attr('x', bx + bw / 2).attr('y', r.qoq > 0 ? y(CAP) + 12 : y(-CAP) - 5).attr('text-anchor', 'middle')
+      .style('fill', C.text).style('font-size', '11px').style('font-variant-numeric', 'tabular-nums').text(r.qoq.toFixed(1));
+  });
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', C.muted);
+  svg.append('path').attr('fill', 'none').attr('stroke-width', 2).style('stroke', C.text).attr('d', d3.line().x(r => x(P(r.date)) + slot / 2).y(r => y(cl(r.yoy)))(rows));
+  hover(el, svg, rows, x, W, m, H, r => r.q + ' · 전기 대비 연율 ' + sg(r.qoq, 1) + '% · 전년 동기 대비 ' + sg(r.yoy, 1) + '%');
+}
+
+let D = null;   // 가공된 데이터 (resize 때 재사용)
+function build(raw) {
+  const d = {};
+  d.wk = raw.weekly.filter(r => r.y2 && r.y10).map(r => ({ date: r.date, y10: +r.y10, y2: +r.y2, sp: Math.round((+r.y10 - +r.y2) * 100) / 100 }));
+  d.mo = raw.monthly.filter(r => r.y5 && r.y10 && r.y30).map(r => ({ date: r.date, y5: +r.y5, y10: +r.y10, y30: +r.y30 }));
+  d.daily = raw.yields.filter(r => r.y2 && r.y10);
+  d.fw = raw.fedwatch;
+  const pr = raw.prices, yoy = (a, b) => (a === null || b === null) ? null : Math.round((a / b - 1) * 10000) / 100;
+  d.infl = pr.map((r, i) => i < 12 ? null : { date: r.date, pce: yoy(num(r.pcepi), num(pr[i - 12].pcepi)), core: yoy(num(r.pcepilfe), num(pr[i - 12].pcepilfe)), un: num(r.unrate) }).filter(r => r);
+  d.gdp = raw.gdp.filter(r => r.qoq !== '').map(r => ({ date: r.date, q: r.date.slice(0, 4) + ' Q' + (Math.floor((+r.date.slice(5, 7) - 1) / 3) + 1), qoq: +r.qoq, yoy: +r.yoy }));
+  d.pmi = raw.pmi.filter(r => r.pmi !== '').map(r => ({ date: r.date, pmi: +r.pmi }));
+  const m2 = raw.m2;
+  d.m2 = m2.map((r, i) => i < 12 ? null : { date: r.date, us: Math.round(+r.m2us / 10) / 100, yoy: Math.round((+r.m2us / +m2[i - 12].m2us - 1) * 1000) / 10 }).filter(r => r);
+  d.liq = raw.fundingw.filter(r => r.sofr && r.rate).map(r => ({ date: r.date, sofr: +r.sofr, rate: +r.rate, sp: Math.round((+r.sofr - +r.rate) * 100) }));
+  d.bal = raw.fedbal.filter(r => r.reserves && r.tga).map(r => ({ date: r.date, res: Math.round(+r.reserves / 1000), tga: Math.round(+r.tga / 1000) }));
+  return d;
+}
+const last = a => a[a.length - 1];
+function texts(d) {
+  // 요약 문장 1: 일별 2s10s + FedWatch 첫 회의 최빈 구간
+  const v = d.daily, a = last(v), b = v[v.length - 6], s = r => Math.round((+r.y10 - +r.y2) * 100);
+  const f = d.fw[0]; let best = null;
+  BINS.forEach(([k, lab]) => { const p = num(f[k]); if (p !== null && (best === null || p > best.p)) best = { lab, p }; });
+  $('lede1').innerHTML = '';
+  $('lede1').append(...parts([a.date, ' 기준 2s10s는 ', [s(a)], 'bp로 5영업일 전보다 ', [sg(s(a) - s(b), 0)], 'bp 움직였고, 다음 FOMC(', [f.meeting], ')는 ', [best.lab], ' 구간이 ', [best.p.toFixed(1)], '%로 가장 높게 반영돼 있습니다.'], true));
+  const p = d.infl.filter(r => r.pce !== null && r.core !== null), u = d.infl.filter(r => r.un !== null), g = last(d.gdp), pm = last(d.pmi);
+  $('lede2').innerHTML = '';
+  $('lede2').append(...parts([[last(p).date.slice(0, 7)], ' PCE 물가는 전년 동월 대비 ', [last(p).pce.toFixed(1)], '%, 근원 PCE는 ', [last(p).core.toFixed(1)], '%이고, ', [last(u).date.slice(0, 7)], ' 실업률은 ', [last(u).un.toFixed(1)], '%입니다. 실질 GDP는 ', [g.q], '에 전기 대비 연율 ', [g.qoq.toFixed(1)], '% 성장했고, ', [pm.date.slice(0, 7)], ' ISM 제조업 PMI는 ', [pm.pmi.toFixed(1)], '입니다.']));
+  // FedWatch 표
+  $('fw-head').replaceChildren(...['회의일'].concat(BINS.map(b => b[1])).map(t => { const th = document.createElement('th'); th.textContent = t; return th; }));
+  $('fw-body').replaceChildren(...d.fw.map(r => {
+    const tr = document.createElement('tr'), t0 = document.createElement('td'); t0.textContent = r.meeting; tr.appendChild(t0);
+    const ps = BINS.map(([k]) => num(r[k])), mx = Math.max(...ps.filter(x => x !== null));
+    ps.forEach(pv => { const td = document.createElement('td'); if (pv !== null) { td.textContent = pv.toFixed(1) + '%'; td.style.background = `rgba(11,11,11,${(pv * 0.003).toFixed(3)})`; if (pv === mx) td.className = 'top'; } tr.appendChild(td); });
+    return tr;
+  }));
+  const M = d.meta || {}, src = (id, t) => { $(id).textContent = t; };
+  src('s-2s10s', 'fred:DGS10·DGS2 주간 평균 · 기준 ' + last(d.wk).date + ' 주');
+  src('s-ylds', 'fred:DGS5·DGS10·DGS30 월간 평균 · 기준 ' + last(d.mo).date.slice(0, 7));
+  src('s-fw', 'CME FedWatch 캡처에서 옮긴 값 · 주 1회 수동 갱신 · 캡처일 ' + (M.fedwatch_asof || '—'));
+  src('s-pce', 'fred:PCEPI·PCEPILFE (지수로 전년 동월 대비 계산) · 기준 ' + last(p).date.slice(0, 7));
+  src('s-un', 'fred:UNRATE · 기준 ' + last(u).date.slice(0, 7));
+  src('s-gdp', 'fred:A191RL1Q225SBEA·A191RO1Q156NBEA · 기준 ' + g.q);
+  src('s-pmi', 'ISM 제조업 PMI — 2022-09까지 DLRI 월간 리포트, 이후 MQL5 캘린더 발표치(개정 반영 시점 혼재) · 기준 ' + pm.date.slice(0, 7));
+  src('s-m2', 'fred:M2SL · 기준 ' + last(d.m2).date.slice(0, 7));
+  src('s-funding', 'fred:SOFR 주간 평균 · IOER/IORB는 주말 값을 목요일 시행 가정으로 주간 평균 환산(추정) · 기준 ' + last(d.liq).date + ' 주');
+  src('s-fedbal', 'fred:WRESBAL·WTREGEN · 기준 ' + last(d.bal).date);
+  $('meta').textContent = '데이터 갱신 ' + (M.updated || '—') + ' · 수동 갱신(주 1회) · 자동 수집 미연결';
+}
+// 문자열은 그대로, [값]은 굵게
+function parts(list, firstBold) {
+  return list.map((x, i) => { if (Array.isArray(x) || (firstBold && i === 0)) { const b = document.createElement('b'); b.textContent = Array.isArray(x) ? x[0] : x; return b; } return document.createTextNode(x); });
+}
+function draw() {
+  const d = D; if (!d) return;
+  (() => {   // 10Y·2Y + 2s10s
+    const N = Math.max(1, Math.ceil(d3.max(d.wk, r => Math.max(r.y10, r.y2)))), k = Math.ceil(N / 3), lo = d3.min(d.wk, r => r.sp), hi = d3.max(d.wk, r => r.sp);
+    const st = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1, 1.5, 2, 3].find(s => k * s >= -lo && (N - k) * s >= hi) || 3;
+    dual($('c-2s10s'), d.wk, { lt: d3.range(0, N + 1), rt: d3.range(0, N + 1).map(i => (i - k) * st), lf: v => v.toFixed(1) + '%', rf: v => v.toFixed(1) + '%p', area: 'sp', zero: true,
+      lines: [{ f: 'y2', dash: '5 4', color: C.muted, w: 1.75 }, { f: 'y10', color: C.text, w: 2 }], label: '10년물·2년물 금리(좌축, %)와 10Y−2Y 스프레드(우축, %p) 주간 추이',
+      tip: r => r.date + ' 주 · 10Y ' + r.y10.toFixed(2) + '% · 2Y ' + r.y2.toFixed(2) + '% · 스프레드 ' + sg(r.sp, 2) + '%p' });
+  })();
+  line($('c-ylds'), d.mo, [{ f: 'y30', n: '30Y', color: C.text, w: 1.75 }, { f: 'y10', n: '10Y', color: C.muted, w: 1.75 }, { f: 'y5', n: '5Y', color: C.muted, w: 1.75, dash: '4 3' }], { dp: 2, label: '미 국채 5년·10년·30년 금리 월간 추이, %' });
+  line($('c-pce'), d.infl, [{ f: 'core', n: '근원 PCE', color: C.text, w: 2 }, { f: 'pce', n: 'PCE', color: C.muted, w: 1.75, dash: '5 4' }], { ref: 2, label: 'PCE·근원 PCE 물가 전년 동월 대비 월별 추이, %' });
+  line($('c-un'), d.infl, [{ f: 'un', n: '실업률', color: C.text, w: 2 }], { label: '미국 실업률 월별 추이, %' });
+  gdpChart($('c-gdp'), d.gdp);
+  line($('c-pmi'), d.pmi, [{ f: 'pmi', n: 'PMI', color: C.text, w: 2 }], { ref: 50, unit: '', label: 'ISM 제조업 PMI 월별 추이' });
+  (() => {   // M2
+    const ls = 2, k = 2, i0 = Math.floor(d3.min(d.m2, r => r.us) / ls) - k, i1 = Math.ceil(d3.max(d.m2, r => r.us) / ls), N = i1 - i0, lo = d3.min(d.m2, r => r.yoy), hi = d3.max(d.m2, r => r.yoy);
+    const st = [1, 2, 2.5, 5, 10, 20].find(s => k * s >= -lo && (N - k) * s >= hi) || 20;
+    dual($('c-m2'), d.m2, { lt: d3.range(i0, i1 + 1).map(i => i * ls), rt: d3.range(0, N + 1).map(i => (i - k) * st), lf: v => v, rf: v => v + '%', area: 'yoy', zero: true,
+      lines: [{ f: 'us', color: C.text, w: 2 }], label: '미국 M2 잔액(좌축, 조 달러)과 전년 동월 대비 증가율(우축, %) 월별 추이',
+      tip: r => r.date.slice(0, 7) + ' · 미국 M2 ' + r.us.toFixed(2) + '조 달러 · 전년 동월 대비 ' + sg(r.yoy, 1) + '%' });
+  })();
+  (() => {   // SOFR·IORB
+    const k = 2, N = Math.max(3, Math.ceil(d3.max(d.liq, r => Math.max(r.sofr, r.rate)))), lo = d3.min(d.liq, r => r.sp), hi = d3.max(d.liq, r => r.sp);
+    const st = [1, 2, 5, 10, 15, 20, 25, 50, 100].find(s => k * s >= -lo && (N - k) * s >= hi) || 100;
+    dual($('c-funding'), d.liq, { lt: d3.range(0, N + 1), rt: d3.range(0, N + 1).map(i => (i - k) * st), lf: v => v.toFixed(1) + '%', rf: v => v + 'bp', area: 'sp', zero: true,
+      lines: [{ f: 'rate', dash: '5 4', color: C.muted, w: 1.75 }, { f: 'sofr', color: C.text, w: 2 }], label: 'SOFR·IORB(좌축, %)와 SOFR−IORB 스프레드(우축, bp) 주간 추이',
+      tip: r => r.date + ' 주 · SOFR ' + r.sofr.toFixed(2) + '% · IORB ' + r.rate.toFixed(2) + '% · 스프레드 ' + sg(r.sp, 0) + 'bp' });
+  })();
+  (() => {   // 지준·TGA
+    const ls = 500, i0 = Math.max(0, Math.floor(d3.min(d.bal, r => r.res) / ls) - 2), i1 = Math.ceil(d3.max(d.bal, r => r.res) / ls), N = i1 - i0, hi = d3.max(d.bal, r => r.tga);
+    const st = [50, 100, 200, 250, 400, 500, 1000].find(s => N * s >= 2.2 * hi) || 1000;
+    dual($('c-fedbal'), d.bal, { lt: d3.range(i0, i1 + 1).map(i => i * ls), rt: d3.range(0, N + 1).map(i => i * st), lf: v => cm(v), rf: v => cm(v), area: 'tga', zero: false,
+      lines: [{ f: 'res', color: C.text, w: 2 }], label: '지준잔고(좌축)와 TGA 잔고(우축) 주간 추이, 십억 달러',
+      tip: r => r.date + ' · 지준잔고 ' + cm(r.res) + ' · TGA ' + cm(r.tga) + ' (십억 달러)' });
+  })();
+}
+(async () => {
+  try {
+    const bust = '?t=' + Date.now();
+    const [meta, ...csv] = await Promise.all([fetch(DIR + 'meta.json' + bust).then(r => r.ok ? r.json() : {}).catch(() => ({}))].concat(FILES.map(f => d3.csv(DIR + f + '.csv' + bust))));
+    const raw = {}; FILES.forEach((f, i) => raw[f] = csv[i]);
+    D = build(raw); D.meta = meta;
+    texts(D); draw();
+    let t = null; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(draw, 120); }).observe(document.querySelector('.wrap'));
+  } catch (e) {
+    $('meta').textContent = '';
+    $('err').hidden = false; $('err').textContent = '데이터를 불러오지 못했습니다: ' + (e && e.message ? e.message : e);
+  }
+})();
+</script>
+</body>
+</html>

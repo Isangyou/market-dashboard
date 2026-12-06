@@ -33,7 +33,7 @@ jobs:
       - name: 사이트 파일만 모으기
         run: |
           mkdir -p _site
-          cp index.html intraday.html weekly.html technical.html options.html .nojekyll _site/
+          cp index.html intraday.html weekly.html technical.html options.html macro.html .nojekyll _site/
           cp -r data _site/
           # 옵션 스냅샷(data/options)은 main이 아니라 options-data 브랜치에 있다(항상 커밋 1개, scripts/options_loop.sh) → 배포 때 합침
           if git fetch -q --depth 1 origin options-data 2>/dev/null; then
