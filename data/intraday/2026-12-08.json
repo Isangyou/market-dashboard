@@ -1,18 +1,102 @@
 {
  "date": "2026-12-08",
  "index": {
-  "KOSPI": null,
-  "KOSDAQ": null
+  "KOSPI": {
+   "date": "2026-12-08",
+   "source": "naver:index_chart",
+   "asof": "2026-12-08T09:02:00+09:00",
+   "status": "OPEN",
+   "last_close": 5223.94,
+   "open": 5113.64,
+   "value": 5113,
+   "change": -110.94,
+   "change_pct": -2.12,
+   "bars": [
+    {
+     "t": "09:00",
+     "c": 5117.31,
+     "v": 2935
+    },
+    {
+     "t": "09:01",
+     "c": 5105.98,
+     "v": 4431
+    },
+    {
+     "t": "09:02",
+     "c": 5113,
+     "v": 4658
+    }
+   ],
+   "stale": false
+  },
+  "KOSDAQ": {
+   "date": "2026-12-08",
+   "source": "naver:index_chart",
+   "asof": "2026-12-08T09:02:00+09:00",
+   "status": "OPEN",
+   "last_close": 707.27,
+   "open": 695.84,
+   "value": 691.34,
+   "change": -15.93,
+   "change_pct": -2.25,
+   "bars": [
+    {
+     "t": "09:00",
+     "c": 694.47,
+     "v": 11265
+    },
+    {
+     "t": "09:01",
+     "c": 690.91,
+     "v": 18360
+    },
+    {
+     "t": "09:02",
+     "c": 691.34,
+     "v": 19522
+    }
+   ],
+   "stale": false
+  }
  },
  "investor": {
-  "KOSPI": null,
-  "KOSDAQ": null
+  "KOSPI": {
+   "source": "naver:trend_time",
+   "unit": "억원",
+   "asof": "2026-12-08T09:01:00+09:00",
+   "basis": "KRX 단독 장중 누적 잠정치 (NXT 제외, 15:40 이후는 KRX 시간외 포함)",
+   "rows": [
+    {
+     "t": "09:01",
+     "foreign": -466.6,
+     "individual": 381.8,
+     "institution": 74.1
+    }
+   ],
+   "stale": false
+  },
+  "KOSDAQ": {
+   "source": "naver:trend_time",
+   "unit": "억원",
+   "asof": "2026-12-08T09:01:00+09:00",
+   "basis": "KRX 단독 장중 누적 잠정치 (NXT 제외, 15:40 이후는 KRX 시간외 포함)",
+   "rows": [
+    {
+     "t": "09:01",
+     "foreign": -21.3,
+     "individual": 46.0,
+     "institution": -21.5
+    }
+   ],
+   "stale": false
+  }
  },
  "investor_nxt": {
   "KOSPI": {
    "source": "naver:trend_time_nxt",
    "unit": "억원",
-   "asof": "2026-12-08T09:00:00+09:00",
+   "asof": "2026-12-08T09:01:00+09:00",
    "basis": "NXT(넥스트레이드) 단독 장중 누적 잠정치 (프리마켓 08:00~ · 애프터마켓 ~20:00 포함)",
    "rows": [
     {
@@ -260,6 +344,12 @@
      "foreign": -483.6,
      "individual": 581.0,
      "institution": -99.7
+    },
+    {
+     "t": "09:01",
+     "foreign": -758.4,
+     "individual": 854.6,
+     "institution": -98.5
     }
    ],
    "stale": false
@@ -267,7 +357,7 @@
   "KOSDAQ": {
    "source": "naver:trend_time_nxt",
    "unit": "억원",
-   "asof": "2026-12-08T08:59:00+09:00",
+   "asof": "2026-12-08T09:02:00+09:00",
    "basis": "NXT(넥스트레이드) 단독 장중 누적 잠정치 (프리마켓 08:00~ · 애프터마켓 ~20:00 포함)",
    "rows": [
     {
@@ -509,6 +599,18 @@
      "foreign": -224.5,
      "individual": 267.0,
      "institution": -34.9
+    },
+    {
+     "t": "09:00",
+     "foreign": -224.5,
+     "individual": 267.0,
+     "institution": -34.9
+    },
+    {
+     "t": "09:02",
+     "foreign": -337.8,
+     "individual": 379.5,
+     "institution": -34.4
     }
    ],
    "stale": false
@@ -517,7 +619,7 @@
  "futures": null,
  "futures_price": {
   "source": "naver:indicators",
-  "asof": "2026-12-08T08:40:17+09:00",
+  "asof": "2026-12-08T08:43:17+09:00",
   "value": 806.8,
   "change": 0.0,
   "change_pct": 0.0,
@@ -525,7 +627,20 @@
   "stale": false
  },
  "program": {
-  "KOSPI": null,
+  "KOSPI": {
+   "source": "naver:program_chart",
+   "unit": "억원",
+   "asof": "2026-12-08T09:00:00+09:00",
+   "rows": [
+    {
+     "t": "09:00",
+     "arb": 51.3,
+     "nonarb": -72.1,
+     "total": -20.9
+    }
+   ],
+   "stale": false
+  },
   "KOSDAQ": {
    "source": "naver:program_chart",
    "unit": "억원",
@@ -544,7 +659,7 @@
  "usdkrw": {
   "source": "naver:hana_round",
   "label": "하나은행 고시",
-  "asof": "2026-12-08T08:59:00+09:00",
+  "asof": "2026-12-08T09:02:00+09:00",
   "last_close": 1313.0,
   "rows": [
    {
@@ -566,6 +681,18 @@
    {
     "t": "08:59",
     "v": 1312.5
+   },
+   {
+    "t": "09:00",
+    "v": 1311.9
+   },
+   {
+    "t": "09:01",
+    "v": 1312.3
+   },
+   {
+    "t": "09:02",
+    "v": 1312.8
    }
   ],
   "stale": false
@@ -575,7 +702,7 @@
    "symbol": "NQ=F",
    "name": "나스닥100 선물",
    "source": "yfinance:NQ=F 1m",
-   "asof": "2026-12-08T08:50:00+09:00",
+   "asof": "2026-12-08T08:53:00+09:00",
    "since": "2026-12-08T06:00:00+09:00",
    "prev_close": 26470.0,
    "prev_close_at": "2026-12-08T06:00:00+09:00",
@@ -1019,7 +1146,19 @@
     },
     {
      "t": "08:50",
-     "c": 26443.0
+     "c": 26432.5
+    },
+    {
+     "t": "08:51",
+     "c": 26432.75
+    },
+    {
+     "t": "08:52",
+     "c": 26424.0
+    },
+    {
+     "t": "08:53",
+     "c": 26433.0
     }
    ],
    "stale": false
@@ -1028,7 +1167,7 @@
    "symbol": "CL=F",
    "name": "WTI 선물",
    "source": "yfinance:CL=F 1m",
-   "asof": "2026-12-08T08:50:00+09:00",
+   "asof": "2026-12-08T08:53:00+09:00",
    "since": "2026-12-08T06:00:00+09:00",
    "prev_close": 81.25,
    "prev_close_at": "2026-12-08T06:00:00+09:00",
@@ -1473,17 +1612,289 @@
     {
      "t": "08:50",
      "c": 81.13
+    },
+    {
+     "t": "08:51",
+     "c": 81.13
+    },
+    {
+     "t": "08:52",
+     "c": 81.13
+    },
+    {
+     "t": "08:53",
+     "c": 81.14
     }
    ],
    "stale": false
   }
  },
  "investor_total": {
-  "KOSPI": null,
+  "KOSPI": {
+   "source": "naver:trend_time + naver:trend_time_nxt",
+   "unit": "억원",
+   "asof": "2026-12-08T09:01:00+09:00",
+   "basis": "KRX+NXT 통합 (직접 합산) · 프리마켓 08:00~ 포함 · KRX는 15:40 이후 시간외, NXT는 애프터마켓 ~20:00 포함",
+   "stale": false,
+   "rows": [
+    {
+     "t": "08:00",
+     "foreign": 0.0,
+     "individual": 0.0,
+     "institution": 0.0
+    },
+    {
+     "t": "08:01",
+     "foreign": 113.1,
+     "individual": -115.9,
+     "institution": 2.5
+    },
+    {
+     "t": "08:03",
+     "foreign": 209.7,
+     "individual": -213.2,
+     "institution": 1.9
+    },
+    {
+     "t": "08:04",
+     "foreign": 237.4,
+     "individual": -236.9,
+     "institution": 2.4
+    },
+    {
+     "t": "08:06",
+     "foreign": 221.8,
+     "individual": -222.3,
+     "institution": 8.1
+    },
+    {
+     "t": "08:07",
+     "foreign": 183.0,
+     "individual": -181.1,
+     "institution": 8.0
+    },
+    {
+     "t": "08:09",
+     "foreign": 160.2,
+     "individual": -157.7,
+     "institution": 8.0
+    },
+    {
+     "t": "08:10",
+     "foreign": 156.1,
+     "individual": -156.7,
+     "institution": 7.9
+    },
+    {
+     "t": "08:12",
+     "foreign": 197.3,
+     "individual": -196.4,
+     "institution": 7.0
+    },
+    {
+     "t": "08:13",
+     "foreign": 187.8,
+     "individual": -185.8,
+     "institution": 7.5
+    },
+    {
+     "t": "08:15",
+     "foreign": 228.9,
+     "individual": -228.6,
+     "institution": 7.3
+    },
+    {
+     "t": "08:16",
+     "foreign": 219.7,
+     "individual": -221.3,
+     "institution": 8.7
+    },
+    {
+     "t": "08:18",
+     "foreign": 197.0,
+     "individual": -201.2,
+     "institution": 8.3
+    },
+    {
+     "t": "08:19",
+     "foreign": 199.5,
+     "individual": -205.2,
+     "institution": 9.2
+    },
+    {
+     "t": "08:21",
+     "foreign": 190.5,
+     "individual": -188.2,
+     "institution": 9.6
+    },
+    {
+     "t": "08:22",
+     "foreign": 188.9,
+     "individual": -185.7,
+     "institution": 10.5
+    },
+    {
+     "t": "08:24",
+     "foreign": 192.1,
+     "individual": -186.3,
+     "institution": 9.8
+    },
+    {
+     "t": "08:25",
+     "foreign": 142.7,
+     "individual": -134.0,
+     "institution": 6.7
+    },
+    {
+     "t": "08:27",
+     "foreign": 24.8,
+     "individual": -11.8,
+     "institution": 2.7
+    },
+    {
+     "t": "08:28",
+     "foreign": -15.2,
+     "individual": 34.7,
+     "institution": -1.5
+    },
+    {
+     "t": "08:30",
+     "foreign": -41.0,
+     "individual": 63.8,
+     "institution": -5.5
+    },
+    {
+     "t": "08:31",
+     "foreign": -17.4,
+     "individual": 43.6,
+     "institution": -10.2
+    },
+    {
+     "t": "08:33",
+     "foreign": -47.3,
+     "individual": 70.8,
+     "institution": -15.0
+    },
+    {
+     "t": "08:34",
+     "foreign": -83.1,
+     "individual": 109.6,
+     "institution": -19.7
+    },
+    {
+     "t": "08:36",
+     "foreign": -100.8,
+     "individual": 133.0,
+     "institution": -24.9
+    },
+    {
+     "t": "08:37",
+     "foreign": -132.7,
+     "individual": 176.9,
+     "institution": -29.4
+    },
+    {
+     "t": "08:39",
+     "foreign": -110.0,
+     "individual": 147.2,
+     "institution": -33.4
+    },
+    {
+     "t": "08:40",
+     "foreign": -79.5,
+     "individual": 125.6,
+     "institution": -38.4
+    },
+    {
+     "t": "08:42",
+     "foreign": -67.3,
+     "individual": 121.9,
+     "institution": -42.3
+    },
+    {
+     "t": "08:43",
+     "foreign": -61.8,
+     "individual": 122.8,
+     "institution": -48.0
+    },
+    {
+     "t": "08:45",
+     "foreign": -40.6,
+     "individual": 107.5,
+     "institution": -53.9
+    },
+    {
+     "t": "08:46",
+     "foreign": -202.3,
+     "individual": 209.8,
+     "institution": 5.3
+    },
+    {
+     "t": "08:48",
+     "foreign": -309.9,
+     "individual": 336.5,
+     "institution": -14.2
+    },
+    {
+     "t": "08:49",
+     "foreign": -484.4,
+     "individual": 565.8,
+     "institution": -81.4
+    },
+    {
+     "t": "08:51",
+     "foreign": -483.6,
+     "individual": 581.0,
+     "institution": -99.7
+    },
+    {
+     "t": "08:52",
+     "foreign": -483.6,
+     "individual": 581.0,
+     "institution": -99.7
+    },
+    {
+     "t": "08:54",
+     "foreign": -483.6,
+     "individual": 581.0,
+     "institution": -99.7
+    },
+    {
+     "t": "08:55",
+     "foreign": -483.6,
+     "individual": 581.0,
+     "institution": -99.7
+    },
+    {
+     "t": "08:57",
+     "foreign": -483.6,
+     "individual": 581.0,
+     "institution": -99.7
+    },
+    {
+     "t": "08:58",
+     "foreign": -483.6,
+     "individual": 581.0,
+     "institution": -99.7
+    },
+    {
+     "t": "09:00",
+     "foreign": -483.6,
+     "individual": 581.0,
+     "institution": -99.7
+    },
+    {
+     "t": "09:01",
+     "foreign": -1225.0,
+     "individual": 1236.4,
+     "institution": -24.4
+    }
+   ]
+  },
   "KOSDAQ": {
    "source": "naver:trend_time + naver:trend_time_nxt",
    "unit": "억원",
-   "asof": "2026-12-08T08:59:00+09:00",
+   "asof": "2026-12-08T09:02:00+09:00",
    "basis": "KRX+NXT 통합 (직접 합산) · 프리마켓 08:00~ 포함 · KRX는 15:40 이후 시간외, NXT는 애프터마켓 ~20:00 포함",
    "stale": false,
    "rows": [
@@ -1726,6 +2137,24 @@
      "foreign": -224.5,
      "individual": 267.0,
      "institution": -34.9
+    },
+    {
+     "t": "09:00",
+     "foreign": -224.5,
+     "individual": 267.0,
+     "institution": -34.9
+    },
+    {
+     "t": "09:01",
+     "foreign": -245.8,
+     "individual": 313.0,
+     "institution": -56.4
+    },
+    {
+     "t": "09:02",
+     "foreign": -359.1,
+     "individual": 425.5,
+     "institution": -55.9
     }
    ]
   }
@@ -1886,9 +2315,22 @@
    "fut_foreign": null,
    "program_kospi": null,
    "usdkrw": 1312.5
+  },
+  {
+   "t": "09:03",
+   "sampled_at": "2026-12-08T09:03:06+09:00",
+   "kospi": 5113,
+   "kospi_chg_pct": -2.12,
+   "foreign_kospi": -466.6,
+   "foreign_kosdaq": -21.3,
+   "foreign_kospi_total": -1225.0,
+   "foreign_kosdaq_total": -359.1,
+   "fut_foreign": null,
+   "program_kospi": -20.9,
+   "usdkrw": 1312.8
   }
  ],
- "updated_at": "2026-12-08T09:00:06+09:00",
+ "updated_at": "2026-12-08T09:03:06+09:00",
  "market_day": {
   "date": "2026-12-08",
   "trading": true,
