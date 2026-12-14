@@ -12,7 +12,7 @@
   "KOSPI": {
    "source": "naver:trend_time_nxt",
    "unit": "억원",
-   "asof": "2026-12-15T08:39:00+09:00",
+   "asof": "2026-12-15T08:40:00+09:00",
    "basis": "NXT(넥스트레이드) 단독 장중 누적 잠정치 (프리마켓 08:00~ · 애프터마켓 ~20:00 포함)",
    "rows": [
     {
@@ -176,6 +176,12 @@
      "foreign": -10.6,
      "individual": 12.5,
      "institution": 1.4
+    },
+    {
+     "t": "08:40",
+     "foreign": -77.1,
+     "individual": 74.1,
+     "institution": 4.3
     }
    ],
    "stale": false
@@ -183,7 +189,7 @@
   "KOSDAQ": {
    "source": "naver:trend_time_nxt",
    "unit": "억원",
-   "asof": "2026-12-15T08:39:00+09:00",
+   "asof": "2026-12-15T08:41:00+09:00",
    "basis": "NXT(넥스트레이드) 단독 장중 누적 잠정치 (프리마켓 08:00~ · 애프터마켓 ~20:00 포함)",
    "rows": [
     {
@@ -347,6 +353,12 @@
      "foreign": -265.9,
      "individual": 272.1,
      "institution": -12.4
+    },
+    {
+     "t": "08:41",
+     "foreign": -266.2,
+     "individual": 272.4,
+     "institution": -14.5
     }
    ],
    "stale": false
@@ -355,7 +367,7 @@
  "futures": null,
  "futures_price": {
   "source": "naver:indicators",
-  "asof": "2026-12-15T08:20:47+09:00",
+  "asof": "2026-12-15T08:21:37+09:00",
   "value": 779.15,
   "change": 0.0,
   "change_pct": 0.0,
@@ -392,11 +404,11 @@
    "symbol": "NQ=F",
    "name": "나스닥100 선물",
    "source": "yfinance:NQ=F 1m",
-   "asof": "2026-12-15T08:30:00+09:00",
+   "asof": "2026-12-15T08:32:00+09:00",
    "since": "2026-12-15T06:00:00+09:00",
    "prev_close": 26220.25,
    "prev_close_at": "2026-12-15T06:00:00+09:00",
-   "delay_min": 11,
+   "delay_min": 10,
    "rows": [
     {
      "t": "06:01",
@@ -756,7 +768,15 @@
     },
     {
      "t": "08:30",
-     "c": 26362.5
+     "c": 26366.25
+    },
+    {
+     "t": "08:31",
+     "c": 26359.75
+    },
+    {
+     "t": "08:32",
+     "c": 26362.0
     }
    ],
    "stale": false
@@ -765,11 +785,11 @@
    "symbol": "CL=F",
    "name": "WTI 선물",
    "source": "yfinance:CL=F 1m",
-   "asof": "2026-12-15T08:30:00+09:00",
+   "asof": "2026-12-15T08:32:00+09:00",
    "since": "2026-12-15T06:00:00+09:00",
    "prev_close": 77.41,
    "prev_close_at": "2026-12-15T06:00:00+09:00",
-   "delay_min": 11,
+   "delay_min": 10,
    "rows": [
     {
      "t": "06:01",
@@ -1122,6 +1142,14 @@
     {
      "t": "08:30",
      "c": 77.26
+    },
+    {
+     "t": "08:31",
+     "c": 77.27
+    },
+    {
+     "t": "08:32",
+     "c": 77.26
     }
    ],
    "stale": false
@@ -1131,7 +1159,7 @@
   "KOSPI": {
    "source": "naver:trend_time + naver:trend_time_nxt",
    "unit": "억원",
-   "asof": "2026-12-15T08:39:00+09:00",
+   "asof": "2026-12-15T08:40:00+09:00",
    "basis": "KRX+NXT 통합 (직접 합산) · 프리마켓 08:00~ 포함 · KRX는 15:40 이후 시간외, NXT는 애프터마켓 ~20:00 포함",
    "stale": false,
    "rows": [
@@ -1296,13 +1324,19 @@
      "foreign": -10.6,
      "individual": 12.5,
      "institution": 1.4
+    },
+    {
+     "t": "08:40",
+     "foreign": -77.1,
+     "individual": 74.1,
+     "institution": 4.3
     }
    ]
   },
   "KOSDAQ": {
    "source": "naver:trend_time + naver:trend_time_nxt",
    "unit": "억원",
-   "asof": "2026-12-15T08:39:00+09:00",
+   "asof": "2026-12-15T08:41:00+09:00",
    "basis": "KRX+NXT 통합 (직접 합산) · 프리마켓 08:00~ 포함 · KRX는 15:40 이후 시간외, NXT는 애프터마켓 ~20:00 포함",
    "stale": false,
    "rows": [
@@ -1467,6 +1501,12 @@
      "foreign": -265.9,
      "individual": 272.1,
      "institution": -12.4
+    },
+    {
+     "t": "08:41",
+     "foreign": -266.2,
+     "individual": 272.4,
+     "institution": -14.5
     }
    ]
   }
@@ -1510,9 +1550,22 @@
    "fut_foreign": null,
    "program_kospi": null,
    "usdkrw": 1325.0
+  },
+  {
+   "t": "08:42",
+   "sampled_at": "2026-12-15T08:42:06+09:00",
+   "kospi": null,
+   "kospi_chg_pct": null,
+   "foreign_kospi": null,
+   "foreign_kosdaq": null,
+   "foreign_kospi_total": -77.1,
+   "foreign_kosdaq_total": -266.2,
+   "fut_foreign": null,
+   "program_kospi": null,
+   "usdkrw": 1325.0
   }
  ],
- "updated_at": "2026-12-15T08:40:35+09:00",
+ "updated_at": "2026-12-15T08:42:06+09:00",
  "market_day": {
   "date": "2026-12-15",
   "trading": true,
