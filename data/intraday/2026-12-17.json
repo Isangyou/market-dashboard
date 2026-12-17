@@ -4,13 +4,13 @@
   "KOSPI": {
    "date": "2026-12-17",
    "source": "naver:index_chart",
-   "asof": "2026-12-17T09:20:00+09:00",
+   "asof": "2026-12-17T09:23:00+09:00",
    "status": "OPEN",
    "last_close": 5039.69,
    "open": 5192.3,
-   "value": 5117.25,
-   "change": 77.56,
-   "change_pct": 1.54,
+   "value": 5132.32,
+   "change": 92.63,
+   "change_pct": 1.84,
    "bars": [
     {
      "t": "09:00",
@@ -114,8 +114,23 @@
     },
     {
      "t": "09:20",
-     "c": 5117.25,
-     "v": 37048
+     "c": 5116.86,
+     "v": 38112
+    },
+    {
+     "t": "09:21",
+     "c": 5131.6,
+     "v": 39115
+    },
+    {
+     "t": "09:22",
+     "c": 5132.48,
+     "v": 40079
+    },
+    {
+     "t": "09:23",
+     "c": 5132.32,
+     "v": 40180
     }
    ],
    "stale": false
@@ -123,13 +138,13 @@
   "KOSDAQ": {
    "date": "2026-12-17",
    "source": "naver:index_chart",
-   "asof": "2026-12-17T09:19:00+09:00",
+   "asof": "2026-12-17T09:23:00+09:00",
    "status": "OPEN",
    "last_close": 732.52,
    "open": 741.91,
-   "value": 738.5,
-   "change": 5.98,
-   "change_pct": 0.82,
+   "value": 738.12,
+   "change": 5.6,
+   "change_pct": 0.76,
    "bars": [
     {
      "t": "09:00",
@@ -228,8 +243,28 @@
     },
     {
      "t": "09:19",
-     "c": 738.5,
-     "v": 88390
+     "c": 737.73,
+     "v": 90658
+    },
+    {
+     "t": "09:20",
+     "c": 738.29,
+     "v": 93090
+    },
+    {
+     "t": "09:21",
+     "c": 738.83,
+     "v": 95856
+    },
+    {
+     "t": "09:22",
+     "c": 738.12,
+     "v": 98180
+    },
+    {
+     "t": "09:23",
+     "c": 738.12,
+     "v": 98550
     }
    ],
    "stale": false
@@ -239,7 +274,7 @@
   "KOSPI": {
    "source": "naver:trend_time",
    "unit": "억원",
-   "asof": "2026-12-17T09:19:00+09:00",
+   "asof": "2026-12-17T09:22:00+09:00",
    "basis": "KRX 단독 장중 누적 잠정치 (NXT 제외, 15:40 이후는 KRX 시간외 포함)",
    "rows": [
     {
@@ -319,6 +354,18 @@
      "foreign": -817.4,
      "individual": 889.2,
      "institution": -102.6
+    },
+    {
+     "t": "09:21",
+     "foreign": -882.5,
+     "individual": 772.0,
+     "institution": 66.5
+    },
+    {
+     "t": "09:22",
+     "foreign": -878.3,
+     "individual": 644.9,
+     "institution": 195.6
     }
    ],
    "stale": false
@@ -326,7 +373,7 @@
   "KOSDAQ": {
    "source": "naver:trend_time",
    "unit": "억원",
-   "asof": "2026-12-17T09:19:00+09:00",
+   "asof": "2026-12-17T09:22:00+09:00",
    "basis": "KRX 단독 장중 누적 잠정치 (NXT 제외, 15:40 이후는 KRX 시간외 포함)",
    "rows": [
     {
@@ -406,6 +453,18 @@
      "foreign": 175.8,
      "individual": -358.3,
      "institution": 163.2
+    },
+    {
+     "t": "09:21",
+     "foreign": 205.5,
+     "individual": -406.5,
+     "institution": 178.3
+    },
+    {
+     "t": "09:22",
+     "foreign": 159.2,
+     "individual": -361.5,
+     "institution": 182.8
     }
    ],
    "stale": false
@@ -415,7 +474,7 @@
   "KOSPI": {
    "source": "naver:trend_time_nxt",
    "unit": "억원",
-   "asof": "2026-12-17T09:19:00+09:00",
+   "asof": "2026-12-17T09:22:00+09:00",
    "basis": "NXT(넥스트레이드) 단독 장중 누적 잠정치 (프리마켓 08:00~ · 애프터마켓 ~20:00 포함)",
    "rows": [
     {
@@ -741,6 +800,18 @@
      "foreign": 133.2,
      "individual": -1105.0,
      "institution": 827.7
+    },
+    {
+     "t": "09:21",
+     "foreign": 139.9,
+     "individual": -1134.4,
+     "institution": 828.4
+    },
+    {
+     "t": "09:22",
+     "foreign": 228.6,
+     "individual": -1218.9,
+     "institution": 828.8
     }
    ],
    "stale": false
@@ -748,7 +819,7 @@
   "KOSDAQ": {
    "source": "naver:trend_time_nxt",
    "unit": "억원",
-   "asof": "2026-12-17T09:20:00+09:00",
+   "asof": "2026-12-17T09:23:00+09:00",
    "basis": "NXT(넥스트레이드) 단독 장중 누적 잠정치 (프리마켓 08:00~ · 애프터마켓 ~20:00 포함)",
    "rows": [
     {
@@ -1074,6 +1145,18 @@
      "foreign": -206.2,
      "individual": 153.8,
      "institution": 49.3
+    },
+    {
+     "t": "09:21",
+     "foreign": -184.0,
+     "individual": 131.8,
+     "institution": 50.4
+    },
+    {
+     "t": "09:23",
+     "foreign": -193.8,
+     "individual": 140.1,
+     "institution": 50.8
     }
    ],
    "stale": false
@@ -1082,7 +1165,7 @@
  "futures": {
   "source": "naver:trend_time_fut",
   "unit": "계약",
-  "asof": "2026-12-17T09:01:00+09:00",
+  "asof": "2026-12-17T09:04:00+09:00",
   "rows": [
    {
     "t": "08:45",
@@ -1202,16 +1285,37 @@
     "individual": -12,
     "institution": 150,
     "foreign_amt": -240.4
+   },
+   {
+    "t": "09:02",
+    "foreign": -115,
+    "individual": -11,
+    "institution": 142,
+    "foreign_amt": -226.6
+   },
+   {
+    "t": "09:03",
+    "foreign": -39,
+    "individual": -97,
+    "institution": 153,
+    "foreign_amt": -77.0
+   },
+   {
+    "t": "09:04",
+    "foreign": 23,
+    "individual": -105,
+    "institution": 96,
+    "foreign_amt": 45.0
    }
   ],
   "stale": false
  },
  "futures_price": {
   "source": "naver:indicators",
-  "asof": "2026-12-17T09:01:59+09:00",
-  "value": 788.25,
-  "change": 22.8,
-  "change_pct": 2.98,
+  "asof": "2026-12-17T09:04:59+09:00",
+  "value": 784.15,
+  "change": 18.7,
+  "change_pct": 2.44,
   "delay": "20분 지연",
   "stale": false
  },
@@ -1254,7 +1358,7 @@
  "usdkrw": {
   "source": "naver:hana_round",
   "label": "하나은행 고시",
-  "asof": "2026-12-17T09:20:00+09:00",
+  "asof": "2026-12-17T09:23:00+09:00",
   "last_close": 1356.5,
   "rows": [
    {
@@ -1340,6 +1444,18 @@
    {
     "t": "09:20",
     "v": 1352.0
+   },
+   {
+    "t": "09:21",
+    "v": 1351.4
+   },
+   {
+    "t": "09:22",
+    "v": 1351.8
+   },
+   {
+    "t": "09:23",
+    "v": 1352.0
    }
   ],
   "stale": false
@@ -1349,7 +1465,7 @@
    "symbol": "NQ=F",
    "name": "나스닥100 선물",
    "source": "yfinance:NQ=F 1m",
-   "asof": "2026-12-17T09:11:00+09:00",
+   "asof": "2026-12-17T09:14:00+09:00",
    "since": "2026-12-17T06:00:00+09:00",
    "prev_close": 26473.75,
    "prev_close_at": "2026-12-17T06:00:00+09:00",
@@ -1877,7 +1993,19 @@
     },
     {
      "t": "09:11",
-     "c": 26563.25
+     "c": 26557.25
+    },
+    {
+     "t": "09:12",
+     "c": 26553.75
+    },
+    {
+     "t": "09:13",
+     "c": 26546.75
+    },
+    {
+     "t": "09:14",
+     "c": 26536.25
     }
    ],
    "stale": false
@@ -1886,11 +2014,11 @@
    "symbol": "CL=F",
    "name": "WTI 선물",
    "source": "yfinance:CL=F 1m",
-   "asof": "2026-12-17T09:10:00+09:00",
+   "asof": "2026-12-17T09:14:00+09:00",
    "since": "2026-12-17T06:00:00+09:00",
    "prev_close": 78.89,
    "prev_close_at": "2026-12-17T06:00:00+09:00",
-   "delay_min": 11,
+   "delay_min": 10,
    "rows": [
     {
      "t": "06:01",
@@ -2367,6 +2495,22 @@
     {
      "t": "09:10",
      "c": 78.72
+    },
+    {
+     "t": "09:11",
+     "c": 78.71
+    },
+    {
+     "t": "09:12",
+     "c": 78.73
+    },
+    {
+     "t": "09:13",
+     "c": 78.76
+    },
+    {
+     "t": "09:14",
+     "c": 78.74
     }
    ],
    "stale": false
@@ -2376,7 +2520,7 @@
   "KOSPI": {
    "source": "naver:trend_time + naver:trend_time_nxt",
    "unit": "억원",
-   "asof": "2026-12-17T09:19:00+09:00",
+   "asof": "2026-12-17T09:22:00+09:00",
    "basis": "KRX+NXT 통합 (직접 합산) · 프리마켓 08:00~ 포함 · KRX는 15:40 이후 시간외, NXT는 애프터마켓 ~20:00 포함",
    "stale": false,
    "rows": [
@@ -2703,13 +2847,25 @@
      "foreign": -684.2,
      "individual": -215.8,
      "institution": 725.1
+    },
+    {
+     "t": "09:21",
+     "foreign": -742.6,
+     "individual": -362.4,
+     "institution": 894.9
+    },
+    {
+     "t": "09:22",
+     "foreign": -649.7,
+     "individual": -574.0,
+     "institution": 1024.4
     }
    ]
   },
   "KOSDAQ": {
    "source": "naver:trend_time + naver:trend_time_nxt",
    "unit": "억원",
-   "asof": "2026-12-17T09:20:00+09:00",
+   "asof": "2026-12-17T09:23:00+09:00",
    "basis": "KRX+NXT 통합 (직접 합산) · 프리마켓 08:00~ 포함 · KRX는 15:40 이후 시간외, NXT는 애프터마켓 ~20:00 포함",
    "stale": false,
    "rows": [
@@ -3078,6 +3234,24 @@
      "foreign": -30.4,
      "individual": -204.5,
      "institution": 212.5
+    },
+    {
+     "t": "09:21",
+     "foreign": 21.5,
+     "individual": -274.7,
+     "institution": 228.7
+    },
+    {
+     "t": "09:22",
+     "foreign": -24.8,
+     "individual": -229.7,
+     "institution": 233.2
+    },
+    {
+     "t": "09:23",
+     "foreign": -34.6,
+     "individual": -221.4,
+     "institution": 233.6
     }
    ]
   }
@@ -3433,9 +3607,22 @@
    "fut_foreign": -122,
    "program_kospi": 494.4,
    "usdkrw": 1352.0
+  },
+  {
+   "t": "09:24",
+   "sampled_at": "2026-12-17T09:24:06+09:00",
+   "kospi": 5132.32,
+   "kospi_chg_pct": 1.84,
+   "foreign_kospi": -878.3,
+   "foreign_kosdaq": 159.2,
+   "foreign_kospi_total": -649.7,
+   "foreign_kosdaq_total": -34.6,
+   "fut_foreign": 23,
+   "program_kospi": 494.4,
+   "usdkrw": 1352.0
   }
  ],
- "updated_at": "2026-12-17T09:21:06+09:00",
+ "updated_at": "2026-12-17T09:24:06+09:00",
  "market_day": {
   "date": "2026-12-17",
   "trading": true,
