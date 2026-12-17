@@ -12,7 +12,7 @@
   "KOSPI": {
    "source": "naver:trend_time_nxt",
    "unit": "억원",
-   "asof": "2026-12-18T08:13:00+09:00",
+   "asof": "2026-12-18T08:16:00+09:00",
    "basis": "NXT(넥스트레이드) 단독 장중 누적 잠정치 (프리마켓 08:00~ · 애프터마켓 ~20:00 포함)",
    "rows": [
     {
@@ -74,6 +74,18 @@
      "foreign": 39.3,
      "individual": -341.9,
      "institution": 311.6
+    },
+    {
+     "t": "08:15",
+     "foreign": -45.8,
+     "individual": -272.7,
+     "institution": 324.5
+    },
+    {
+     "t": "08:16",
+     "foreign": -377.7,
+     "individual": -12.4,
+     "institution": 397.3
     }
    ],
    "stale": false
@@ -81,7 +93,7 @@
   "KOSDAQ": {
    "source": "naver:trend_time_nxt",
    "unit": "억원",
-   "asof": "2026-12-18T08:14:00+09:00",
+   "asof": "2026-12-18T08:17:00+09:00",
    "basis": "NXT(넥스트레이드) 단독 장중 누적 잠정치 (프리마켓 08:00~ · 애프터마켓 ~20:00 포함)",
    "rows": [
     {
@@ -143,6 +155,18 @@
      "foreign": -316.9,
      "individual": 310.6,
      "institution": -3.4
+    },
+    {
+     "t": "08:15",
+     "foreign": -358.0,
+     "individual": 351.8,
+     "institution": -3.7
+    },
+    {
+     "t": "08:17",
+     "foreign": -436.3,
+     "individual": 429.0,
+     "institution": -3.5
     }
    ],
    "stale": false
@@ -160,7 +184,7 @@
    "symbol": "NQ=F",
    "name": "나스닥100 선물",
    "source": "yfinance:NQ=F 1m",
-   "asof": "2026-12-18T08:05:00+09:00",
+   "asof": "2026-12-18T08:08:00+09:00",
    "since": "2026-12-18T06:00:00+09:00",
    "prev_close": 27701.0,
    "prev_close_at": "2026-12-18T06:00:00+09:00",
@@ -424,7 +448,19 @@
     },
     {
      "t": "08:05",
-     "c": 27478.75
+     "c": 27468.5
+    },
+    {
+     "t": "08:06",
+     "c": 27475.25
+    },
+    {
+     "t": "08:07",
+     "c": 27480.25
+    },
+    {
+     "t": "08:08",
+     "c": 27483.75
     }
    ],
    "stale": false
@@ -433,7 +469,7 @@
    "symbol": "CL=F",
    "name": "WTI 선물",
    "source": "yfinance:CL=F 1m",
-   "asof": "2026-12-18T08:05:00+09:00",
+   "asof": "2026-12-18T08:08:00+09:00",
    "since": "2026-12-18T06:00:00+09:00",
    "prev_close": 80.62,
    "prev_close_at": "2026-12-18T06:00:00+09:00",
@@ -689,7 +725,19 @@
     },
     {
      "t": "08:05",
-     "c": 80.57
+     "c": 80.56
+    },
+    {
+     "t": "08:06",
+     "c": 80.54
+    },
+    {
+     "t": "08:07",
+     "c": 80.55
+    },
+    {
+     "t": "08:08",
+     "c": 80.55
     }
    ],
    "stale": false
@@ -699,7 +747,7 @@
   "KOSPI": {
    "source": "naver:trend_time + naver:trend_time_nxt",
    "unit": "억원",
-   "asof": "2026-12-18T08:13:00+09:00",
+   "asof": "2026-12-18T08:16:00+09:00",
    "basis": "KRX+NXT 통합 (직접 합산) · 프리마켓 08:00~ 포함 · KRX는 15:40 이후 시간외, NXT는 애프터마켓 ~20:00 포함",
    "stale": false,
    "rows": [
@@ -762,13 +810,25 @@
      "foreign": 39.3,
      "individual": -341.9,
      "institution": 311.6
+    },
+    {
+     "t": "08:15",
+     "foreign": -45.8,
+     "individual": -272.7,
+     "institution": 324.5
+    },
+    {
+     "t": "08:16",
+     "foreign": -377.7,
+     "individual": -12.4,
+     "institution": 397.3
     }
    ]
   },
   "KOSDAQ": {
    "source": "naver:trend_time + naver:trend_time_nxt",
    "unit": "억원",
-   "asof": "2026-12-18T08:14:00+09:00",
+   "asof": "2026-12-18T08:17:00+09:00",
    "basis": "KRX+NXT 통합 (직접 합산) · 프리마켓 08:00~ 포함 · KRX는 15:40 이후 시간외, NXT는 애프터마켓 ~20:00 포함",
    "stale": false,
    "rows": [
@@ -831,6 +891,18 @@
      "foreign": -316.9,
      "individual": 310.6,
      "institution": -3.4
+    },
+    {
+     "t": "08:15",
+     "foreign": -358.0,
+     "individual": 351.8,
+     "institution": -3.7
+    },
+    {
+     "t": "08:17",
+     "foreign": -436.3,
+     "individual": 429.0,
+     "institution": -3.5
     }
    ]
   }
@@ -900,9 +972,22 @@
    "fut_foreign": null,
    "program_kospi": null,
    "usdkrw": null
+  },
+  {
+   "t": "08:18",
+   "sampled_at": "2026-12-18T08:18:06+09:00",
+   "kospi": null,
+   "kospi_chg_pct": null,
+   "foreign_kospi": null,
+   "foreign_kosdaq": null,
+   "foreign_kospi_total": -377.7,
+   "foreign_kosdaq_total": -436.3,
+   "fut_foreign": null,
+   "program_kospi": null,
+   "usdkrw": null
   }
  ],
- "updated_at": "2026-12-18T08:15:06+09:00",
+ "updated_at": "2026-12-18T08:18:06+09:00",
  "market_day": {
   "date": "2026-12-18",
   "trading": true,
