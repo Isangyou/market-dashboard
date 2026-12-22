@@ -45,7 +45,7 @@
   "KOSDAQ": {
    "source": "naver:trend_time_nxt",
    "unit": "억원",
-   "asof": "2026-12-23T08:03:00+09:00",
+   "asof": "2026-12-23T08:05:00+09:00",
    "basis": "NXT(넥스트레이드) 단독 장중 누적 잠정치 (프리마켓 08:00~ · 애프터마켓 ~20:00 포함)",
    "rows": [
     {
@@ -64,6 +64,12 @@
      "t": "08:03",
      "foreign": -16.8,
      "individual": 17.3,
+     "institution": -0.3
+    },
+    {
+     "t": "08:05",
+     "foreign": -55.6,
+     "individual": 56.8,
      "institution": -0.3
     }
    ],
@@ -86,7 +92,7 @@
    "since": "2026-12-23T06:00:00+09:00",
    "prev_close": 27839.5,
    "prev_close_at": "2026-12-23T06:00:00+09:00",
-   "delay_min": 66,
+   "delay_min": 67,
    "rows": [
     {
      "t": "06:01",
@@ -335,7 +341,7 @@
    "since": "2026-12-23T06:00:00+09:00",
    "prev_close": 84.46,
    "prev_close_at": "2026-12-23T06:00:00+09:00",
-   "delay_min": 66,
+   "delay_min": 67,
    "rows": [
     {
      "t": "06:01",
@@ -606,7 +612,7 @@
   "KOSDAQ": {
    "source": "naver:trend_time + naver:trend_time_nxt",
    "unit": "억원",
-   "asof": "2026-12-23T08:03:00+09:00",
+   "asof": "2026-12-23T08:05:00+09:00",
    "basis": "KRX+NXT 통합 (직접 합산) · 프리마켓 08:00~ 포함 · KRX는 15:40 이후 시간외, NXT는 애프터마켓 ~20:00 포함",
    "stale": false,
    "rows": [
@@ -627,6 +633,12 @@
      "foreign": -16.8,
      "individual": 17.3,
      "institution": -0.3
+    },
+    {
+     "t": "08:05",
+     "foreign": -55.6,
+     "individual": 56.8,
+     "institution": -0.3
     }
    ]
   }
@@ -644,9 +656,22 @@
    "fut_foreign": null,
    "program_kospi": null,
    "usdkrw": null
+  },
+  {
+   "t": "08:06",
+   "sampled_at": "2026-12-23T08:06:05+09:00",
+   "kospi": null,
+   "kospi_chg_pct": null,
+   "foreign_kospi": null,
+   "foreign_kosdaq": null,
+   "foreign_kospi_total": 160.2,
+   "foreign_kosdaq_total": -55.6,
+   "fut_foreign": null,
+   "program_kospi": null,
+   "usdkrw": null
   }
  ],
- "updated_at": "2026-12-23T08:04:55+09:00",
+ "updated_at": "2026-12-23T08:06:05+09:00",
  "market_day": {
   "date": "2026-12-23",
   "trading": true,
