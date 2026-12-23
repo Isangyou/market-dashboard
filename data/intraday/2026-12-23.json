@@ -4,13 +4,13 @@
   "KOSPI": {
    "date": "2026-12-23",
    "source": "naver:index_chart",
-   "asof": "2026-12-23T09:47:00+09:00",
+   "asof": "2026-12-23T09:48:00+09:00",
    "status": "OPEN",
    "last_close": 5173.41,
    "open": 5200.64,
-   "value": 5292.83,
-   "change": 119.42,
-   "change_pct": 2.31,
+   "value": 5296.48,
+   "change": 123.07,
+   "change_pct": 2.38,
    "bars": [
     {
      "t": "09:00",
@@ -249,8 +249,13 @@
     },
     {
      "t": "09:47",
-     "c": 5292.83,
-     "v": 50411
+     "c": 5291.73,
+     "v": 50933
+    },
+    {
+     "t": "09:48",
+     "c": 5296.48,
+     "v": 51072
     }
    ],
    "stale": false
@@ -2104,10 +2109,10 @@
  },
  "futures_price": {
   "source": "naver:indicators",
-  "asof": "2026-12-23T09:27:59+09:00",
-  "value": 804.9,
-  "change": 19.45,
-  "change_pct": 2.48,
+  "asof": "2026-12-23T09:28:59+09:00",
+  "value": 806.95,
+  "change": 21.5,
+  "change_pct": 2.74,
   "delay": "20분 지연",
   "stale": false
  },
@@ -2174,7 +2179,7 @@
  "usdkrw": {
   "source": "naver:hana_round",
   "label": "하나은행 고시",
-  "asof": "2026-12-23T09:46:00+09:00",
+  "asof": "2026-12-23T09:47:00+09:00",
   "last_close": 1338.5,
   "rows": [
    {
@@ -2336,6 +2341,10 @@
    {
     "t": "09:46",
     "v": 1338.9
+   },
+   {
+    "t": "09:47",
+    "v": 1338.7
    }
   ],
   "stale": false
@@ -2349,7 +2358,7 @@
    "since": "2026-12-23T06:00:00+09:00",
    "prev_close": 27839.5,
    "prev_close_at": "2026-12-23T06:00:00+09:00",
-   "delay_min": 10,
+   "delay_min": 11,
    "rows": [
     {
      "t": "06:01",
@@ -2981,7 +2990,7 @@
     },
     {
      "t": "09:38",
-     "c": 27888.0
+     "c": 27889.0
     }
    ],
    "stale": false
@@ -2994,7 +3003,7 @@
    "since": "2026-12-23T06:00:00+09:00",
    "prev_close": 84.46,
    "prev_close_at": "2026-12-23T06:00:00+09:00",
-   "delay_min": 12,
+   "delay_min": 13,
    "rows": [
     {
      "t": "06:01",
@@ -5042,19 +5051,19 @@
   },
   {
    "t": "09:48",
-   "sampled_at": "2026-12-23T09:48:06+09:00",
-   "kospi": 5292.83,
-   "kospi_chg_pct": 2.31,
+   "sampled_at": "2026-12-23T09:48:40+09:00",
+   "kospi": 5296.48,
+   "kospi_chg_pct": 2.38,
    "foreign_kospi": 1814.0,
    "foreign_kosdaq": -945.9,
    "foreign_kospi_total": 4546.7,
    "foreign_kosdaq_total": -1437.3,
    "fut_foreign": 914,
    "program_kospi": 3536.5,
-   "usdkrw": 1338.9
+   "usdkrw": 1338.7
   }
  ],
- "updated_at": "2026-12-23T09:48:06+09:00",
+ "updated_at": "2026-12-23T09:48:40+09:00",
  "market_day": {
   "date": "2026-12-23",
   "trading": true,
